@@ -27,9 +27,6 @@ async function updateStatus() {
   if (checking) return;
   checking = true;
 
-  setDot("yellow");
-  statusText.textContent = "Checking...";
-
   const laptopStatus = await isLaptopUp();
 
   setDot(laptopStatus ? "green" : "red");
