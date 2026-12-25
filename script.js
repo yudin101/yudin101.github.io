@@ -14,18 +14,27 @@ async function isLaptopUp() {
   }
 }
 
+// Set the dot color
+function setDot(color) {
+  dot.classList.remove("green-dot", "yellow-dot", "red-dot");
+  dot.classList.add(`${color}-dot`);
+}
+
 // Show the status in the frontend
+let checking = false;
 async function updateStatus() {
-  // Reset
-  dot.classList.add("yellow-dot");
-  dot.classList.remove("green-dot", "red-dot");
+  // If status is being currently checked, skip
+  if (checking) return;
+  checking = true;
+
+  setDot("yellow");
   statusText.textContent = "Checking...";
 
   const laptopStatus = await isLaptopUp();
 
+  setDot(laptopStatus ? "green" : "red");
   statusText.textContent = laptopStatus ? "Online" : "Offline";
-  dot.classList.remove("yellow-dot");
-  dot.classList.add(laptopStatus ? "green-dot" : "red-dot");
+  checking = false;
 }
 
 // Update status once at start then every 60 seconds
