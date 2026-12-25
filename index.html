@@ -13,10 +13,13 @@
 
   <body>
     <div id="root">
+      <div class="top-bar">
+        <div class="active-status">
+          <span class="dot yellow-dot"></span><span class="status-text">Checking...</span>
+        </div>
+      </div>
       <div class="home-container">
-        <h1 class="home-title">
-          hi, i<span id="typed-js"></span>
-        </h1>
+        <h1 class="home-title">hi, i<span id="typed-js"></span></h1>
         <div class="home-socials">
           <a class="social-link github" href="https://github.com/yudin101" target="_blank"
             ><svg
@@ -100,5 +103,6 @@
         loop: true,
       });
     </script>
+    <script type="module" src="./script.js"></script>
   </body>
 </html>
