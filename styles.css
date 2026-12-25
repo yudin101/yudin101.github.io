@@ -28,6 +28,27 @@ body {
   border-radius: 30px;
 }
 
+.active-status::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: 70%;
+  right: 0;
+  margin-top: 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #222;
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.active-status:hover::after,
+.active-status:focus::after {
+  visibility: visible;
+}
+
 .dot {
   display: inline-block;
   width: 10px;
