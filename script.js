@@ -16,6 +16,11 @@ async function isLaptopUp() {
 
 // Show the status in the frontend
 async function updateStatus() {
+  // Reset
+  dot.classList.add("yellow-dot");
+  dot.classList.remove("green-dot", "red-dot");
+  statusText.textContent = "Checking...";
+
   const laptopStatus = await isLaptopUp();
 
   statusText.textContent = laptopStatus ? "Online" : "Offline";
