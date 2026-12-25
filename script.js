@@ -34,9 +34,11 @@ async function updateStatus() {
   checking = false;
 }
 
-// Update status once at start then every 60 seconds
+// Update status once at start then every 30 seconds if page is visible
 updateStatus();
-setInterval(updateStatus, 60_000);
+setInterval(() => {
+  if (!document.hidden) updateStatus();
+}, 30_000);
 
 // Update status when user returns to webpage
 document.addEventListener("visibilitychange", () => {
